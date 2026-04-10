@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "senglade-lights"
+version = "0.1.0"
+description = "Control Telink SIG Mesh lights via BlueZ meshctl + Home Assistant MQTT discovery"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "ocueye" }]
+dependencies = [
+  "pexpect>=4.9.0",
+  "paho-mqtt>=1.6.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0.0"]
+
+[project.scripts]
+senglade-lights = "senglade_lights.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
